@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: "%s | Maher Ben Aicha",
   },
   description:
-    "Maher Ben Aicha, software engineering student at ENIT. Projects in artificial intelligence, computer vision, machine learning, and full-stack development.",
+    "Maher Ben Aicha, software engineering student at ENIT. AI agents, RAG, automation, data and full-stack projects.",
   keywords: [
     "Maher Ben Aicha", "ENIT", "Software Engineering Tunisia",
     "Artificial Intelligence", "Computer Vision", "Machine Learning",
@@ -33,12 +33,12 @@ export const metadata: Metadata = {
     url: BASE_URL,
     siteName: "Maher Ben Aicha",
     title: "Maher Ben Aicha — Software Engineering Student",
-    description: "Final-year software engineering student at ENIT working on AI, computer vision, machine learning, and full-stack development.",
+    description: "Final-year software engineering student at ENIT building AI agents, data tools and full-stack applications.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Maher Ben Aicha",
-    description: "Software Engineering · AI · Computer Vision · Full-Stack Development · ENIT",
+    description: "Software Engineering · AI Agents · Data · Full-Stack Development · ENIT",
   },
   robots: {
     index: true,

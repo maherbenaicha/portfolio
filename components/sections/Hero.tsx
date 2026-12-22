@@ -4,7 +4,7 @@ import { FadeIn } from "@/components/motion/FadeIn";
 import { TechIcon } from "@/components/ui/TechIcon";
 import { ABOUT_HIGHLIGHT, ABOUT_SUMMARY, HERO, IDENTITY, PORTRAIT, SOCIALS } from "@/lib/portfolio-data";
 
-const ORBIT = ["Python", "PyTorch", "OpenCV", "YOLOv8", "Hugging Face", "React", "TensorFlow", "Docker"];
+const ORBIT = ["Python", "Claude", "n8n", "FastAPI", "Hugging Face", "React", "PostgreSQL", "Docker"];
 
 /** Portrait at the center with the core stack orbiting around it. */
 function Orbit() {
@@ -72,8 +72,8 @@ export function Hero() {
 
             <FadeIn onView={false} delay={0.16}>
               <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted">
-                Software engineering student at ENIT, working on computer vision, LLM-powered tools and full-stack
-                applications.
+                Software engineering student at ENIT. I turn data and language models into tools people can use, with
+                sources, tests and human approval.
               </p>
             </FadeIn>
 

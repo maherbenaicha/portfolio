@@ -22,18 +22,6 @@ export default async function OgImage() {
           overflow: "hidden",
         }}
       >
-        {/* Background grid pattern */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            backgroundImage:
-              "linear-gradient(rgba(29,78,216,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(29,78,216,0.08) 1px, transparent 1px)",
-            backgroundSize: "60px 60px",
-            display: "flex",
-          }}
-        />
-
         {/* Teal glow top-right */}
         <div
           style={{
@@ -120,9 +108,9 @@ export default async function OgImage() {
           {/* Skill tags */}
           <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", maxWidth: "800px" }}>
             {[
-              "Artificial Intelligence",
-              "Computer Vision",
-              "Machine Learning",
+              "AI Agents",
+              "Data",
+              "FastAPI",
               "React",
               "Node.js",
               "Python",
@@ -165,7 +153,7 @@ export default async function OgImage() {
                 display: "flex",
               }}
             />
-            maher-ben-aicha.vercel.app
+            maherbenaicha.vercel.app
           </div>
         </div>
 

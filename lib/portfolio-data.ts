@@ -23,8 +23,8 @@ export const SOCIALS = {
   github: "https://github.com/maherbenaicha",
   linkedin: "https://www.linkedin.com/in/maher-ben-aicha-86808a368/",
   email: "maher.benaicha@etudiant-enit.utm.tn",
-  phone: "+216 94 916 106",
-  phoneHref: "tel:+21694916106",
+  phone: "+216 22 149 869",
+  phoneHref: "tel:+21622149869",
   resume: "/Resume.pdf",
 } as const;
 
@@ -46,7 +46,7 @@ export const NAV_LINKS = [
 ] as const;
 
 export const ABOUT_SUMMARY =
-  "I am a final-year software engineering student at the National Engineering School of Tunis (ENIT), with a strong interest in artificial intelligence, computer vision, machine learning, and full-stack development. I build end-to-end applications that combine AI models, REST APIs, databases, and modern web technologies. I am currently seeking a PFE / internship opportunity abroad in software engineering or artificial intelligence.";
+  "I am a final-year software engineering student at the National Engineering School of Tunis (ENIT). I build AI agents and full-stack applications end to end: data, APIs, interfaces, tests and Docker deployment. I am looking for a 6-month internship in 2027 in AI agents, automation or data.";
 
 export type Expertise = {
   number: string;
@@ -156,7 +156,8 @@ export type Project = {
   shortDesc: string;
   fullDesc: string;
   tags: string[];
-  github: string;
+  /** Repository of this project. Leave empty when the code is not public. */
+  github?: string;
   live?: string;
   /** abstract visual identity for the generated card artwork */
   visual: "pipeline" | "agents" | "recon" | "vision" | "cloud" | "app" | "search" | "game";
@@ -169,6 +170,71 @@ export type Project = {
 
 export const FEATURED_PROJECTS: Project[] = [
   {
+    slug: "crm-aiops",
+    context: "ENIT · 2026",
+    metrics: ["Human approval before every action", "RAG + Claude diagnosis"],
+    name: "CRM AIOps — AI Agents for Incident Response",
+    category: "AI Agents × Automation",
+    year: "2026",
+    shortDesc:
+      "A chain of AI agents that detects incidents in a CRM, finds the likely cause and proposes a fix for a human to approve.",
+    fullDesc:
+      "Agents communicate through Kafka events. One detects anomalies with an Isolation Forest, one diagnoses the cause using runbooks retrieved from Qdrant and Claude, and one executes approved actions. The orchestrator then checks that the service has recovered and writes an incident report. Built with Claude Code.",
+    tags: ["Python", "FastAPI", "Claude", "Kafka", "Qdrant", "PostgreSQL", "Docker", "Kubernetes", "Grafana"],
+    github: "https://github.com/maherbenaicha/crm-aiops",
+    visual: "agents",
+    emoji: "🛠️",
+  },
+  {
+    slug: "docuchat",
+    context: "Personal project · 2026",
+    metrics: ["Cited sources & access rights", "Tested with pytest and CI"],
+    name: "DocuChat — Document Assistant with Cited Sources",
+    category: "RAG × Full Stack",
+    year: "2026",
+    shortDesc:
+      "Ask questions about internal documents and get answers with their sources, limited to what each user is allowed to read.",
+    fullDesc:
+      "DocuChat ingests PDF, DOCX, Markdown and TXT files, then combines semantic and full-text search in PostgreSQL. It does not call the model when no relevant passage is found. Retrieval is measured on 16 annotated questions, and GitHub Actions runs the tests and builds the Docker images.",
+    tags: ["Python", "FastAPI", "PostgreSQL", "React", "TypeScript", "Groq", "Docker"],
+    github: "https://github.com/maherbenaicha/DouChat",
+    visual: "search",
+    emoji: "📚",
+  },
+  {
+    slug: "evidenceai",
+    context: "Personal project · 2026",
+    metrics: ["Word-for-word citation check", "Abstains without evidence"],
+    name: "EvidenceAI — Answers with Verified Quotes",
+    category: "RAG × Reliability",
+    year: "2026",
+    shortDesc:
+      "A research assistant that checks that every quoted extract really exists in the source document.",
+    fullDesc:
+      "EvidenceAI merges BM25 and multilingual MiniLM rankings, asks a model hosted on Groq to answer, then verifies each quote word for word against the source passage. The demo runs on three fictional technical documents.",
+    tags: ["Python", "Hugging Face", "Groq", "Streamlit"],
+    github:
+      "https://github.com/maherbenaicha/EvidenceAI-Assistant-de-recherche-documentaire-avec-sources-v-rifiables",
+    visual: "search",
+    emoji: "🔎",
+  },
+  {
+    slug: "inspectai",
+    context: "Personal project · 2026",
+    metrics: ["Image AUROC 0.826 (simplified PatchCore)", "Two methods, same test set"],
+    name: "InspectAI — Industrial Defect Detection",
+    category: "Computer Vision",
+    year: "2026",
+    shortDesc:
+      "Detects and locates defects on industrial capsule images, trained only on normal examples.",
+    fullDesc:
+      "InspectAI compares a convolutional autoencoder with a simplified PatchCore on the MVTec AD capsule category. PatchCore ranks images better (AUROC 0.826 against 0.602), but at the calibrated threshold it still misses many defects: recall is 38.5%. The README documents these limits.",
+    tags: ["Python", "PyTorch", "OpenCV", "Scikit-learn", "Streamlit", "Docker"],
+    github: "https://github.com/maherbenaicha/InspectAI-D-tection-et-localisation-de-d-fauts-industriels",
+    visual: "vision",
+    emoji: "🏭",
+  },
+  {
     slug: "oilscan",
     context: "ENIT · 2025–2026",
     metrics: ["1,000 annotated SAR images", "YOLOv8 + FastAPI web GIS"],
@@ -180,7 +246,6 @@ export const FEATURED_PROJECTS: Project[] = [
     fullDesc:
       "Developed at ENIT, OilScan preprocesses and calibrates Sentinel-1 SAR satellite images, fine-tunes YOLOv8 on 1,000 annotated SAR images to detect oil spills, and serves the results through a FastAPI web GIS interface for geo-referenced spill visualization.",
     tags: ["Python", "YOLOv8", "OpenCV", "NumPy", "Sentinel-1", "GeoTIFF", "FastAPI", "Leaflet.js", "Copernicus API", "Roboflow"],
-    github: "https://github.com/maherbenaicha",
     visual: "vision",
     emoji: "🛰️",
   },
@@ -196,7 +261,6 @@ export const FEATURED_PROJECTS: Project[] = [
     fullDesc:
       "Designed and developed a mobile application for bidirectional translation between Tunisian Sign Language and text, combining OpenCV and MediaPipe for hand and body keypoint detection with CNN and LSTM models for temporal gesture classification.",
     tags: ["Python", "OpenCV", "MediaPipe", "CNN", "LSTM", "Deep Learning"],
-    github: "https://github.com/maherbenaicha",
     visual: "app",
     emoji: "🤟",
   },
@@ -212,7 +276,6 @@ export const FEATURED_PROJECTS: Project[] = [
     fullDesc:
       "Developed an intelligent conversational application powered by DistilGPT-2, covering model fine-tuning, REST API integration, and persistent conversation management. Connected the system to MySQL, containerized it with Docker, and deployed it to a cloud environment for evaluation.",
     tags: ["Python", "Hugging Face Transformers", "DistilGPT-2", "Docker", "MySQL", "REST API"],
-    github: "https://github.com/maherbenaicha",
     visual: "pipeline",
     emoji: "🤖",
   },
@@ -231,7 +294,7 @@ export const MORE_PROJECTS: Project[] = [
     fullDesc:
       "Designed and developed a full-stack technical recruitment platform for Délice Danone using React, Node.js/Express, and SQL Server. Implemented MCQ test management, timed candidate assessments with automatic grading, results dashboards with Excel/PDF export, and AI-powered question generation using Llama 3.3 70B through the Groq API. Also developed the Talent AI module for automated CV analysis, candidate compatibility scoring, candidate ranking, and an HR assistant chatbot.",
     tags: ["React", "Node.js", "Express", "SQL Server", "Groq API", "Llama 3.3", "Docker"],
-    github: "https://github.com/maherbenaicha",
+    github: "https://github.com/maherbenaicha/stagedelice",
     visual: "app",
     emoji: "💼",
   },
@@ -247,13 +310,15 @@ export const MORE_PROJECTS: Project[] = [
     fullDesc:
       "Contributed to an automated email notification microservice within the digitalization team at Safran Electrical & Power. Developed REST APIs with Java 8 and Spring Boot 2.7, implemented scheduled notification processing with Spring @Scheduled, and integrated SQL Server for notification templates and history, alongside an Angular/TypeScript frontend for template management and notification history.",
     tags: ["Java", "Spring Boot", "Maven", "SQL Server", "Angular", "TypeScript"],
-    github: "https://github.com/maherbenaicha",
     visual: "cloud",
     emoji: "📧",
   },
 ];
 
-const PROJECT_ORDER = ["stagedelice", "oilscan", "tunisian-sign-language", "safran-notification-service", "llm-chatbot"];
+const PROJECT_ORDER = [
+  "crm-aiops", "docuchat", "stagedelice", "evidenceai", "inspectai",
+  "oilscan", "tunisian-sign-language", "safran-notification-service", "llm-chatbot",
+];
 export const ALL_PROJECTS = [...FEATURED_PROJECTS, ...MORE_PROJECTS].sort(
   (a, b) => PROJECT_ORDER.indexOf(a.slug) - PROJECT_ORDER.indexOf(b.slug),
 );
@@ -340,7 +405,7 @@ export const EDUCATION: EducationEntry[] = [
   {
     degree: "Preparatory Cycle for Engineering Studies — Mathematics & Physics (MP)",
     school: "IPEIN — Institut Préparatoire aux Études d'Ingénieurs de Nabeul",
-    period: "September 2021 — July 2023",
+    period: "2022 — 2024",
     note: "High Honors — Rank: MP 387",
   },
 ];
@@ -384,11 +449,11 @@ export const HERO_STATS = [
 /* ── Hero + grouped skills ── */
 
 export const HERO = {
-  eyebrow: "AI · Computer Vision · Full-Stack",
-  line1: "Building machines",
-  accent: "that see",
-  line3: "and understand.",
-  availability: "Open to a 4–6 month AI / software engineering internship (PFE)",
+  eyebrow: "AI Agents · Data · Full-Stack",
+  line1: "Building AI agents",
+  accent: "you can check",
+  line3: "and trust.",
+  availability: "Open to a 6-month internship in 2027: AI agents, automation and data",
 } as const;
 
 export const ABOUT_HIGHLIGHT =
@@ -400,7 +465,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     title: "LLMs & GenAI",
     blurb: "Models and APIs I use to build language-driven features.",
-    items: ["Hugging Face", "Groq", "Ollama", "Gemma", "DeepSeek", "Llama 3.3"],
+    items: ["Claude", "Groq", "Hugging Face", "Llama 3.3", "Ollama", "Gemma", "DeepSeek"],
   },
   {
     title: "Machine & Deep Learning",
@@ -425,6 +490,6 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     title: "Dev Tools",
     blurb: "Daily tooling for code, containers and automation.",
-    items: ["Git", "GitHub", "Docker", "Linux", "Bash", "Postman", "n8n"],
+    items: ["Claude Code", "n8n", "Git", "GitHub", "GitHub Actions", "Docker", "Linux", "Bash", "Postman"],
   },
 ];

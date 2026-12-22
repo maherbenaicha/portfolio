@@ -4,11 +4,19 @@ import {
   siMongodb, siMysql, siN8n, siNextdotjs, siNodedotjs, siNumpy, siOllama, siOpencv, siOpenjdk, siPandas,
   siPostgresql, siPostman, siPython, siPytorch, siReact, siRedis, siRoboflow, siScikitlearn, siSpringboot,
   siSqlite, siStreamlit, siTensorflow, siTypescript, siUltralytics, siWordpress, siJavascript, siLeaflet,
+  siApachekafka, siClaude, siGithubactions, siGrafana, siKubernetes, siQdrant,
   type SimpleIcon,
 } from "simple-icons";
 
 const ICONS: Record<string, SimpleIcon> = {
   "Hugging Face": siHuggingface,
+  Claude: siClaude,
+  "Claude Code": siClaude,
+  Kafka: siApachekafka,
+  Qdrant: siQdrant,
+  Kubernetes: siKubernetes,
+  Grafana: siGrafana,
+  "GitHub Actions": siGithubactions,
   Ollama: siOllama,
   DeepSeek: siDeepseek,
   TensorFlow: siTensorflow,

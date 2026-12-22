@@ -6,9 +6,10 @@ import { SOCIALS } from "@/lib/portfolio-data";
 
 const LINKS = [
   { href: "#about", label: "About" },
+  { href: "#projects", label: "Projects" },
+  { href: "#experience", label: "Experience" },
   { href: "#skills", label: "Skills" },
   { href: "#education", label: "Education" },
-  { href: "#projects", label: "Projects" },
   { href: "#community", label: "Community" },
   { href: "#contact", label: "Contact" },
 ];

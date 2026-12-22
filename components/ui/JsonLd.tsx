@@ -21,9 +21,11 @@ export function PersonJsonLd() {
     email: "maher.benaicha@etudiant-enit.utm.tn",
     sameAs: [
       "https://github.com/maherbenaicha",
-      "https://www.linkedin.com/in/maher-ben-aicha",
+      "https://www.linkedin.com/in/maher-ben-aicha-86808a368/",
     ],
     knowsAbout: [
+      "AI Agents",
+      "Workflow Automation",
       "Artificial Intelligence",
       "Machine Learning",
       "Computer Vision",
@@ -51,7 +53,7 @@ export function WebsiteJsonLd() {
     name: "Maher Ben Aicha — Portfolio",
     url: BASE_URL,
     description:
-      "Portfolio of Maher Ben Aicha, final-year software engineering student at ENIT, focused on artificial intelligence, computer vision, and full-stack development.",
+      "Portfolio of Maher Ben Aicha, final-year software engineering student at ENIT, focused on AI agents, data, and full-stack development.",
     author: {
       "@type": "Person",
       name: "Maher Ben Aicha",
